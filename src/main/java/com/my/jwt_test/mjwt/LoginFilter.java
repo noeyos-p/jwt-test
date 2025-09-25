@@ -73,7 +73,7 @@ public class LoginFilter extends UsernamePasswordAuthenticationFilter {
 
         String role = auth.getAuthority();
 
-        String token = jwtUtil.createJwt(userEmail, role, 60*60*10L);
+        String token = jwtUtil.createJwt(userEmail, role, 60*60*24L);
         /**60초 x 60 x 10 = 10시간*/
 
         response.addHeader("Authorization", "Bearer " + token);
